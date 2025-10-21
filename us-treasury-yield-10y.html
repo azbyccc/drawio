@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美债10年期收益率折线图 - US 10-Year Treasury Yield</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        #chartContainer {
+            position: relative;
+            height: 500px;
+            margin-top: 20px;
+        }
+        .data-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .data-info h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .data-info p {
+            color: #666;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>美债10年期收益率折线图</h1>
+        <p class="subtitle">US 10-Year Treasury Yield Chart</p>
+
+        <div id="chartContainer">
+            <canvas id="yieldChart"></canvas>
+        </div>
+
+        <div class="data-info">
+            <h3>图表说明</h3>
+            <p>
+                此图表展示了美国10年期国债收益率的历史走势数据（2023-2024年示例数据）。
+                收益率以百分比（%）表示，反映了美国政府10年期国债的市场回报率。
+            </p>
+            <p>
+                <strong>数据来源：</strong>示例数据，实际应用中可替换为真实的财经数据API。
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // 美债10年期收益率示例数据
+        // 实际应用中可以从 FRED API、财经数据源等获取实时数据
+        const yieldData = {
+            labels: [
+                '2023-01', '2023-02', '2023-03', '2023-04', '2023-05', '2023-06',
+                '2023-07', '2023-08', '2023-09', '2023-10', '2023-11', '2023-12',
+                '2024-01', '2024-02', '2024-03', '2024-04', '2024-05', '2024-06',
+                '2024-07', '2024-08', '2024-09', '2024-10'
+            ],
+            yields: [
+                3.51, 3.92, 3.47, 3.42, 3.81, 3.84,
+                3.96, 4.16, 4.57, 4.88, 4.44, 3.88,
+                4.14, 4.25, 4.20, 4.64, 4.50, 4.40,
+                4.24, 3.91, 3.78, 4.08
+            ]
+        };
+
+        // 创建图表
+        const ctx = document.getElementById('yieldChart').getContext('2d');
+        const yieldChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: yieldData.labels,
+                datasets: [{
+                    label: '10年期美债收益率 (%)',
+                    data: yieldData.yields,
+                    borderColor: '#0066cc',
+                    backgroundColor: 'rgba(0, 102, 204, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#0066cc',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointHoverRadius: 6,
+                    pointHoverBackgroundColor: '#0066cc',
+                    pointHoverBorderColor: '#fff',
+                    pointHoverBorderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: false
+                    },
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            font: {
+                                size: 14
+                            },
+                            padding: 15
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                        padding: 12,
+                        titleFont: {
+                            size: 14
+                        },
+                        bodyFont: {
+                            size: 13
+                        },
+                        callbacks: {
+                            label: function(context) {
+                                return '收益率: ' + context.parsed.y.toFixed(2) + '%';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        display: true,
+                        title: {
+                            display: true,
+                            text: '时间 (月份)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            padding: 10
+                        },
+                        grid: {
+                            display: false
+                        },
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 45,
+                            font: {
+                                size: 11
+                            }
+                        }
+                    },
+                    y: {
+                        display: true,
+                        title: {
+                            display: true,
+                            text: '收益率 (%)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            padding: 10
+                        },
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return value.toFixed(1) + '%';
+                            },
+                            font: {
+                                size: 11
+                            }
+                        },
+                        beginAtZero: false
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                }
+            }
+        });
+
+        // 添加数据更新功能（可选）
+        function updateChartData(newLabels, newYields) {
+            yieldChart.data.labels = newLabels;
+            yieldChart.data.datasets[0].data = newYields;
+            yieldChart.update();
+        }
+
+        // 打印当前统计信息到控制台
+        console.log('美债10年期收益率统计:');
+        console.log('最高收益率:', Math.max(...yieldData.yields).toFixed(2) + '%');
+        console.log('最低收益率:', Math.min(...yieldData.yields).toFixed(2) + '%');
+        console.log('平均收益率:', (yieldData.yields.reduce((a, b) => a + b, 0) / yieldData.yields.length).toFixed(2) + '%');
+    </script>
+</body>
+</html>
